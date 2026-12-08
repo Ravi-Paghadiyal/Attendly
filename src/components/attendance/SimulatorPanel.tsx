@@ -158,10 +158,10 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
           onChange={(e) => setSelectedScope(e.target.value)}
           className="theme-input theme-mono w-full px-3 py-2 text-xs font-bold sm:flex-1"
         >
-          <option value="overall">OVERALL (ALL SUBJECTS)</option>
+          <option value="overall">Overall (All Subjects)</option>
           {subjects.map((subject) => (
             <option key={subject.id} value={subject.id}>
-              {subject.code} — {subject.name}
+              {subject.name}
             </option>
           ))}
         </select>

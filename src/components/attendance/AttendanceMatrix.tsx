@@ -352,7 +352,7 @@ export function AttendanceMatrix({
               >
                 <th
                   scope="col"
-                  className="theme-mono sticky left-0 z-10 min-w-[144px] bg-[var(--bg-table-head)] px-3 py-2.5 text-[11px] font-black uppercase tracking-wider text-[var(--text-primary)] sm:min-w-[196px] sm:px-4"
+                  className="theme-mono sticky left-0 z-10 min-w-[175px] bg-[var(--bg-table-head)] px-3 py-2.5 text-[11px] font-black uppercase tracking-wider text-[var(--text-primary)] sm:min-w-[235px] sm:px-4"
                   style={{
                     borderRight: "var(--border-width) solid var(--border-color)",
                   }}
@@ -403,15 +403,15 @@ export function AttendanceMatrix({
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 max-w-[170px] bg-[var(--bg-surface)] px-3 py-2.5 text-left group-hover:bg-[var(--bg-hover)] sm:max-w-[225px] sm:px-4"
+                      className="sticky left-0 z-10 min-w-[175px] bg-[var(--bg-surface)] px-3 py-2.5 text-left align-middle group-hover:bg-[var(--bg-hover)] sm:min-w-[235px] sm:px-4"
                       style={{
                         borderRight:
                           "var(--border-width) solid var(--border-color)",
                       }}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="theme-mono truncate text-xs font-black uppercase text-[var(--text-primary)]">
-                          {subject.code}
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="whitespace-normal break-words text-xs leading-snug font-bold text-[var(--text-primary)]">
+                          {subject.name}
                         </span>
                         <span
                           className="theme-pill theme-mono shrink-0 px-1.5 py-0.5 text-[10px] font-black tabular-nums"
@@ -435,11 +435,8 @@ export function AttendanceMatrix({
                             : `${metrics.percentage.toFixed(0)}%`}
                         </span>
                       </div>
-                      <div
-                        className="mt-1 truncate text-[11px] font-medium text-[var(--text-muted)]"
-                        title={subject.name}
-                      >
-                        {subject.name}
+                      <div className="theme-mono mt-1 text-[10px] font-medium text-[var(--text-muted)] tabular-nums">
+                        {stat.present}/{stat.total} lectures
                       </div>
                     </th>
 
@@ -459,7 +456,7 @@ export function AttendanceMatrix({
                                 <StatusBadgeTooltip
                                   key={record.id}
                                   record={record}
-                                  subjectCode={subject.code}
+                                  subjectName={subject.name}
                                 />
                               ))}
                             </div>

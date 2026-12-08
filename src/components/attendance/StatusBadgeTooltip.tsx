@@ -6,7 +6,7 @@ import type { AttendanceRecord } from "@/types/attendance";
 
 interface StatusBadgeTooltipProps {
   record: AttendanceRecord;
-  subjectCode: string;
+  subjectName: string;
 }
 
 interface PopoverCoords {
@@ -17,7 +17,7 @@ interface PopoverCoords {
 
 export function StatusBadgeTooltip({
   record,
-  subjectCode,
+  subjectName,
 }: StatusBadgeTooltipProps) {
   const containerRef = useRef<HTMLSpanElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -125,7 +125,7 @@ export function StatusBadgeTooltip({
             openPopover(true);
           }
         }}
-        aria-label={`${subjectCode}: ${
+        aria-label={`${subjectName}: ${
           record.isPresent ? "Present" : "Absent"
         } on ${record.date} (${record.from} - ${record.to}) - ${record.topic}`}
         style={{
@@ -151,7 +151,7 @@ export function StatusBadgeTooltip({
                 ? "translate(-50%, -100%)"
                 : "translate(-50%, 0)",
           }}
-          className="theme-card fixed z-50 w-[240px] p-3 text-left"
+          className="theme-card fixed z-50 w-[256px] p-3 text-left"
         >
           <div
             className="flex items-center justify-between gap-2 pb-2"
@@ -172,21 +172,19 @@ export function StatusBadgeTooltip({
               <span>{record.isPresent ? "Present" : "Absent"}</span>
             </span>
 
-            <span className="theme-pill theme-mono bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--text-primary)]">
-              {subjectCode}
-            </span>
-          </div>
-
-          <div className="theme-mono mt-2 flex items-center gap-1.5 text-xs font-bold text-[var(--text-muted)] tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-[var(--text-primary)]" />
-            <span>
+            <span className="theme-mono text-[11px] font-bold text-[var(--text-muted)] tabular-nums">
               {record.from} - {record.to} IST
             </span>
           </div>
 
-          <p className="mt-1.5 text-xs leading-snug font-semibold text-[var(--text-primary)]">
-            {record.topic}
+          <p className="mt-2 text-xs leading-snug font-bold text-[var(--text-primary)]">
+            {subjectName}
           </p>
+
+          <div className="mt-1.5 flex items-start gap-1.5 text-xs leading-snug text-[var(--text-muted)]">
+            <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+            <span>{record.topic}</span>
+          </div>
         </div>
       )}
     </span>
