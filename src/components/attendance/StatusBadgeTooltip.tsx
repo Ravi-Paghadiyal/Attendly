@@ -31,7 +31,7 @@ export function StatusBadgeTooltip({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const estimatedPopoverWidth = 232;
+    const estimatedPopoverWidth = 240;
     const margin = 12;
 
     const placeBelow = rect.top < 150;
@@ -128,9 +128,13 @@ export function StatusBadgeTooltip({
         aria-label={`${subjectCode}: ${
           record.isPresent ? "Present" : "Absent"
         } on ${record.date} (${record.from} - ${record.to}) - ${record.topic}`}
-        className={`inline-flex h-8 w-8 touch-manipulation cursor-pointer items-center justify-center rounded-md text-base leading-none transition-transform duration-150 hover:scale-110 focus:scale-110 focus:outline-none focus:ring-2 focus:ring-slate-900/15 sm:h-7 sm:w-7 ${
-          isOpen ? "bg-slate-100 ring-1 ring-slate-200" : ""
-        }`}
+        style={{
+          borderRadius: "var(--radius-control)",
+          backgroundColor: isOpen ? "var(--accent-bg)" : "transparent",
+          borderColor: isOpen ? "var(--border-color)" : "transparent",
+          boxShadow: isOpen ? "var(--shadow-control)" : "none",
+        }}
+        className="inline-flex h-8 w-8 touch-manipulation cursor-pointer items-center justify-center border text-base leading-none transition-all duration-100 hover:scale-105 hover:bg-[var(--accent-hover-bg)] focus:outline-none sm:h-7 sm:w-7"
       >
         <span aria-hidden="true">{record.isPresent ? "🅿️" : "🆎"}</span>
       </button>
@@ -147,33 +151,40 @@ export function StatusBadgeTooltip({
                 ? "translate(-50%, -100%)"
                 : "translate(-50%, 0)",
           }}
-          className="fixed z-50 w-[232px] rounded-lg border border-slate-200 bg-white p-3 text-left shadow-lg"
+          className="theme-card fixed z-50 w-[240px] p-3 text-left"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div
+            className="flex items-center justify-between gap-2 pb-2"
+            style={{ borderBottom: "1px solid var(--border-subtle)" }}
+          >
             <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
-                record.isPresent
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  : "border-rose-200 bg-rose-50 text-rose-700"
-              }`}
+              className="theme-pill theme-mono inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-bold uppercase"
+              style={{
+                backgroundColor: record.isPresent
+                  ? "var(--safe-bg)"
+                  : "var(--danger-bg)",
+                color: record.isPresent
+                  ? "var(--safe-text)"
+                  : "var(--danger-text)",
+              }}
             >
               <span aria-hidden="true">{record.isPresent ? "🅿️" : "🆎"}</span>
               <span>{record.isPresent ? "Present" : "Absent"}</span>
             </span>
 
-            <span className="text-[11px] font-medium text-slate-400">
+            <span className="theme-pill theme-mono bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--text-primary)]">
               {subjectCode}
             </span>
           </div>
 
-          <div className="mt-2 flex items-center gap-1.5 text-xs font-medium text-slate-500 tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-slate-400" />
+          <div className="theme-mono mt-2 flex items-center gap-1.5 text-xs font-bold text-[var(--text-muted)] tabular-nums">
+            <Clock className="h-3.5 w-3.5 text-[var(--text-primary)]" />
             <span>
               {record.from} - {record.to} IST
             </span>
           </div>
 
-          <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-900">
+          <p className="mt-1.5 text-xs leading-snug font-semibold text-[var(--text-primary)]">
             {record.topic}
           </p>
         </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { getOverallMetrics } from "@/lib/attendance";
 import { getDemoAttendanceRecords } from "@/lib/demo-data";
 import { AttendanceMatrix } from "./AttendanceMatrix";
@@ -152,8 +152,8 @@ export function AttendanceDashboard({
   }
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC]">
-      <div className="mx-auto max-w-5xl space-y-4 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8">
+    <main className="min-h-screen">
+      <div className="mx-auto max-w-5xl space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8">
         {/* Box 1: Student Header Card */}
         <StudentHeader
           studentName={studentName}
@@ -168,14 +168,14 @@ export function AttendanceDashboard({
         {fetchError && (
           <div
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="theme-card theme-mono bg-[var(--danger-bg)] px-4 py-3 text-xs font-bold text-[var(--danger-text)]"
           >
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p>{fetchError}</p>
                 {debugInfo && (
-                  <pre className="mt-2 overflow-x-auto rounded-lg border border-rose-200 bg-white/80 p-2.5 text-[11px] text-rose-900">
+                  <pre className="theme-box mt-2 overflow-x-auto bg-[var(--bg-surface)] p-2.5 text-[11px] font-normal text-[var(--text-primary)]">
                     {JSON.stringify(debugInfo, null, 2)}
                   </pre>
                 )}
@@ -187,9 +187,11 @@ export function AttendanceDashboard({
         {warnings.length > 0 && (
           <div
             role="alert"
-            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-800"
+            className="theme-card theme-mono bg-[var(--accent-bg)] px-4 py-3 text-xs text-[var(--accent-text)]"
           >
-            <p className="font-medium">Some subjects could not be synced:</p>
+            <p className="font-bold uppercase">
+              Some subjects could not be synced:
+            </p>
             <ul className="mt-1 list-disc pl-4">
               {warnings.map((warn, i) => (
                 <li key={i}>{warn}</li>
@@ -199,12 +201,12 @@ export function AttendanceDashboard({
         )}
 
         {isLoading && subjects.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-16">
-            <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
-            <p className="mt-3 text-sm font-medium text-slate-700">
-              Syncing your enrolled subjects &amp; attendance...
+          <div className="theme-card flex flex-col items-center justify-center px-6 py-16">
+            <Loader2 className="h-6 w-6 animate-spin text-[var(--text-primary)]" />
+            <p className="theme-mono mt-3 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+              Syncing enrolled subjects &amp; attendance...
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="theme-mono mt-1 text-[11px] text-[var(--text-muted)]">
               Discovering courses automatically from your portal session.
             </p>
           </div>

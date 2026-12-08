@@ -98,12 +98,14 @@ export function AttendanceMatrix({
   const hasDateFilter = Boolean(fromDate || toDate);
 
   const rangeLabel = useMemo(() => {
-    if (visibleDates.length === 0) return "0 days";
+    if (visibleDates.length === 0) return "0 DAYS";
     const newest = formatMatrixDateParts(visibleDates[0]).dayMonth;
     const oldest = formatMatrixDateParts(
       visibleDates[visibleDates.length - 1]
     ).dayMonth;
-    return visibleDates.length === 1 ? newest : `${oldest} – ${newest}`;
+    return visibleDates.length === 1
+      ? newest.toUpperCase()
+      : `${oldest.toUpperCase()} – ${newest.toUpperCase()}`;
   }, [visibleDates]);
 
   if (subjects.length === 0 && emptySubjectsCount === 0) {
@@ -113,37 +115,57 @@ export function AttendanceMatrix({
   return (
     <section
       aria-label="Attendance matrix"
-      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+      className="theme-card overflow-hidden"
     >
-      <div className="flex flex-col gap-2 border-b border-slate-200 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div
+        className="flex flex-col gap-2.5 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+        style={{ borderBottom: "var(--border-width) solid var(--border-color)" }}
+      >
         <div>
-          <h2 className="text-sm font-semibold tracking-tight text-slate-900">
+          <h2 className="theme-heading text-sm font-black tracking-tight text-[var(--text-primary)]">
             Attendance Matrix
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="theme-mono text-[11px] text-[var(--text-muted)]">
             Tap or hover any badge for topic &amp; IST time.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1">
-            <span aria-hidden="true">🅿️</span> Present
+        <div className="theme-mono flex flex-wrap items-center gap-2 text-[11px] font-bold text-[var(--text-primary)]">
+          <span
+            className="theme-pill inline-flex items-center gap-1 px-2 py-0.5"
+            style={{
+              backgroundColor: "var(--safe-soft-bg)",
+              color: "var(--safe-text)",
+            }}
+          >
+            <span aria-hidden="true">🅿️</span> PRESENT
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span aria-hidden="true">🆎</span> Absent
+          <span
+            className="theme-pill inline-flex items-center gap-1 px-2 py-0.5"
+            style={{
+              backgroundColor: "var(--danger-soft-bg)",
+              color: "var(--danger-text)",
+            }}
+          >
+            <span aria-hidden="true">🆎</span> ABSENT
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="text-slate-400">—</span> No lecture
+          <span className="theme-pill inline-flex items-center gap-1 bg-[var(--bg-muted)] px-2 py-0.5 text-[var(--text-muted)]">
+            <span>—</span> NONE
           </span>
+
           {emptySubjectsCount > 0 && onToggleEmptySubjects && (
             <button
               type="button"
               onClick={onToggleEmptySubjects}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-                showEmptySubjects
-                  ? "border-slate-300 bg-slate-100 text-slate-800"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              }`}
+              style={{
+                backgroundColor: showEmptySubjects
+                  ? "var(--accent-bg)"
+                  : "var(--bg-surface)",
+                color: showEmptySubjects
+                  ? "var(--accent-text)"
+                  : "var(--text-primary)",
+              }}
+              className="theme-btn theme-mono inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase"
             >
               {showEmptySubjects ? (
                 <EyeOff className="h-3.5 w-3.5" />
@@ -159,13 +181,16 @@ export function AttendanceMatrix({
       </div>
 
       {sortedDates.length > 0 && (
-        <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div
+          className="flex flex-col gap-3 bg-[var(--bg-muted)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+          style={{ borderBottom: "var(--border-width) solid var(--border-color)" }}
+        >
           {/* Date-wise filter */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5">
               <label
                 htmlFor="matrix-from-date"
-                className="text-[11px] font-medium text-slate-500"
+                className="theme-mono text-[11px] font-bold uppercase text-[var(--text-primary)]"
               >
                 From
               </label>
@@ -179,14 +204,14 @@ export function AttendanceMatrix({
                   setFromDate(e.target.value);
                   setPageIndex(0);
                 }}
-                className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800 tabular-nums focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="theme-input theme-mono h-8 px-2 text-xs font-bold tabular-nums"
               />
             </div>
 
             <div className="flex items-center gap-1.5">
               <label
                 htmlFor="matrix-to-date"
-                className="text-[11px] font-medium text-slate-500"
+                className="theme-mono text-[11px] font-bold uppercase text-[var(--text-primary)]"
               >
                 To
               </label>
@@ -200,7 +225,7 @@ export function AttendanceMatrix({
                   setToDate(e.target.value);
                   setPageIndex(0);
                 }}
-                className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800 tabular-nums focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5"
+                className="theme-input theme-mono h-8 px-2 text-xs font-bold tabular-nums"
               />
             </div>
 
@@ -212,9 +237,13 @@ export function AttendanceMatrix({
                   setToDate("");
                   setPageIndex(0);
                 }}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                style={{
+                  backgroundColor: "var(--danger-bg)",
+                  color: "var(--danger-text)",
+                }}
+                className="theme-btn theme-mono inline-flex h-8 cursor-pointer items-center gap-1 px-2.5 text-xs font-bold uppercase"
               >
-                <X className="h-3 w-3" />
+                <X className="h-3.5 w-3.5" />
                 Clear
               </button>
             )}
@@ -228,15 +257,15 @@ export function AttendanceMatrix({
               disabled={safePageIndex === 0}
               aria-label="Newer 10 days"
               title="Newer 10 days"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="theme-btn inline-flex h-8 w-8 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
-            <span className="min-w-[132px] text-center text-xs font-medium text-slate-600 tabular-nums">
+            <span className="theme-box theme-mono min-w-[144px] bg-[var(--bg-surface)] px-2.5 py-1 text-center text-xs font-bold text-[var(--text-primary)] tabular-nums">
               {rangeLabel}{" "}
-              <span className="text-slate-400">
-                ({safePageIndex + 1}/{totalPages})
+              <span className="text-[var(--text-muted)]">
+                [{safePageIndex + 1}/{totalPages}]
               </span>
             </span>
 
@@ -248,7 +277,7 @@ export function AttendanceMatrix({
               disabled={safePageIndex >= totalPages - 1}
               aria-label="Past 10 days"
               title="Past 10 days"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="theme-btn inline-flex h-8 w-8 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -258,15 +287,19 @@ export function AttendanceMatrix({
 
       {subjects.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-          <Calendar className="h-6 w-6 text-slate-300" />
-          <p className="mt-2 text-sm font-medium text-slate-700">
+          <Calendar className="h-6 w-6 text-[var(--text-muted)]" />
+          <p className="theme-mono mt-2 text-xs font-bold uppercase text-[var(--text-primary)]">
             All {emptySubjectsCount} subjects have no recorded lectures yet
           </p>
           {onToggleEmptySubjects && (
             <button
               type="button"
               onClick={onToggleEmptySubjects}
-              className="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              style={{
+                backgroundColor: "var(--accent-bg)",
+                color: "var(--accent-text)",
+              }}
+              className="theme-btn theme-mono mt-3 cursor-pointer px-3 py-1.5 text-xs font-bold uppercase"
             >
               Show empty subjects ({emptySubjectsCount})
             </button>
@@ -274,21 +307,21 @@ export function AttendanceMatrix({
         </div>
       ) : sortedDates.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-          <Calendar className="h-6 w-6 text-slate-300" />
-          <p className="mt-2 text-sm font-medium text-slate-700">
+          <Calendar className="h-6 w-6 text-[var(--text-muted)]" />
+          <p className="theme-mono mt-2 text-xs font-bold uppercase text-[var(--text-primary)]">
             No attendance records found
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="theme-mono mt-1 text-xs text-[var(--text-muted)]">
             Lectures will appear here once recorded on the portal.
           </p>
         </div>
       ) : visibleDates.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
-          <Calendar className="h-6 w-6 text-slate-300" />
-          <p className="mt-2 text-sm font-medium text-slate-700">
+          <Calendar className="h-6 w-6 text-[var(--text-muted)]" />
+          <p className="theme-mono mt-2 text-xs font-bold uppercase text-[var(--text-primary)]">
             No lectures in selected date range
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="theme-mono mt-1 text-xs text-[var(--text-muted)]">
             Adjust the date filter or clear it to view all recorded days.
           </p>
           <button
@@ -298,7 +331,11 @@ export function AttendanceMatrix({
               setToDate("");
               setPageIndex(0);
             }}
-            className="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            style={{
+              backgroundColor: "var(--accent-bg)",
+              color: "var(--accent-text)",
+            }}
+            className="theme-btn theme-mono mt-3 cursor-pointer px-3 py-1.5 text-xs font-bold uppercase"
           >
             Clear date filter
           </button>
@@ -307,10 +344,18 @@ export function AttendanceMatrix({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/80">
+              <tr
+                className="bg-[var(--bg-table-head)]"
+                style={{
+                  borderBottom: "var(--border-width) solid var(--border-color)",
+                }}
+              >
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 min-w-[140px] border-r border-slate-200 bg-slate-50 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 sm:min-w-[190px] sm:px-4"
+                  className="theme-mono sticky left-0 z-10 min-w-[144px] bg-[var(--bg-table-head)] px-3 py-2.5 text-[11px] font-black uppercase tracking-wider text-[var(--text-primary)] sm:min-w-[196px] sm:px-4"
+                  style={{
+                    borderRight: "var(--border-width) solid var(--border-color)",
+                  }}
                 >
                   Subject
                 </th>
@@ -320,13 +365,16 @@ export function AttendanceMatrix({
                     <th
                       key={dateStr}
                       scope="col"
-                      className="min-w-[66px] px-2 py-2.5 text-center whitespace-nowrap tabular-nums sm:min-w-[76px] sm:px-3"
+                      className="min-w-[68px] px-2 py-2.5 text-center whitespace-nowrap tabular-nums last:border-r-0 sm:min-w-[78px] sm:px-3"
+                      style={{
+                        borderRight: "1px solid var(--border-subtle)",
+                      }}
                     >
-                      <div className="text-xs font-semibold text-slate-800">
+                      <div className="theme-mono text-xs font-black uppercase text-[var(--text-primary)]">
                         {dayMonth}
                       </div>
                       {weekday && (
-                        <div className="text-[11px] font-normal text-slate-400">
+                        <div className="theme-mono text-[10px] font-bold uppercase text-[var(--text-muted)]">
                           {weekday}
                         </div>
                       )}
@@ -336,7 +384,7 @@ export function AttendanceMatrix({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {subjects.map((subject) => {
                 const byDate = matrix.get(subject.id);
                 const stat = subjectStats.get(subject.id) ?? {
@@ -348,24 +396,39 @@ export function AttendanceMatrix({
                 return (
                   <tr
                     key={subject.id}
-                    className="group transition-colors hover:bg-slate-50/60"
+                    className="group transition-colors hover:bg-[var(--bg-hover)]"
+                    style={{
+                      borderBottom: "1px solid var(--border-subtle)",
+                    }}
                   >
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 max-w-[165px] border-r border-slate-200 bg-white px-3 py-2.5 text-left group-hover:bg-slate-50/90 sm:max-w-[220px] sm:px-4"
+                      className="sticky left-0 z-10 max-w-[170px] bg-[var(--bg-surface)] px-3 py-2.5 text-left group-hover:bg-[var(--bg-hover)] sm:max-w-[225px] sm:px-4"
+                      style={{
+                        borderRight:
+                          "var(--border-width) solid var(--border-color)",
+                      }}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-xs font-semibold text-slate-900">
+                        <span className="theme-mono truncate text-xs font-black uppercase text-[var(--text-primary)]">
                           {subject.code}
                         </span>
                         <span
-                          className={`shrink-0 text-[11px] font-semibold tabular-nums ${
-                            metrics.total === 0
-                              ? "text-slate-400"
-                              : metrics.isSafe
-                                ? "text-emerald-600"
-                                : "text-rose-600"
-                          }`}
+                          className="theme-pill theme-mono shrink-0 px-1.5 py-0.5 text-[10px] font-black tabular-nums"
+                          style={{
+                            backgroundColor:
+                              metrics.total === 0
+                                ? "var(--bg-muted)"
+                                : metrics.isSafe
+                                  ? "var(--safe-bg)"
+                                  : "var(--danger-bg)",
+                            color:
+                              metrics.total === 0
+                                ? "var(--text-muted)"
+                                : metrics.isSafe
+                                  ? "var(--safe-text)"
+                                  : "var(--danger-text)",
+                          }}
                         >
                           {metrics.total === 0
                             ? "—"
@@ -373,7 +436,7 @@ export function AttendanceMatrix({
                         </span>
                       </div>
                       <div
-                        className="mt-0.5 truncate text-[11px] font-normal text-slate-500"
+                        className="mt-1 truncate text-[11px] font-medium text-[var(--text-muted)]"
                         title={subject.name}
                       >
                         {subject.name}
@@ -385,7 +448,10 @@ export function AttendanceMatrix({
                       return (
                         <td
                           key={`${subject.id}-${dateStr}`}
-                          className="px-2 py-2 text-center align-middle sm:px-3"
+                          className="px-2 py-2 text-center align-middle last:border-r-0 sm:px-3"
+                          style={{
+                            borderRight: "1px solid var(--border-subtle)",
+                          }}
                         >
                           {cellRecords && cellRecords.length > 0 ? (
                             <div className="inline-flex flex-wrap items-center justify-center gap-1">
@@ -398,7 +464,7 @@ export function AttendanceMatrix({
                               ))}
                             </div>
                           ) : (
-                            <span className="text-sm text-slate-300 select-none">
+                            <span className="theme-mono text-sm font-bold text-[var(--text-faint)] select-none">
                               —
                             </span>
                           )}

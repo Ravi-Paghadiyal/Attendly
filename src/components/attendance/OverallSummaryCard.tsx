@@ -9,70 +9,95 @@ interface OverallSummaryCardProps {
 export function OverallSummaryCard({ overall }: OverallSummaryCardProps) {
   const absentCount = Math.max(0, overall.total - overall.present);
 
-  const overallColorClass =
+  const overallBg =
     overall.total === 0
-      ? "text-slate-700"
+      ? "var(--bg-muted)"
       : overall.isSafe
-        ? "text-emerald-600"
-        : "text-rose-600";
+        ? "var(--safe-bg)"
+        : "var(--danger-bg)";
 
-  const statusPillClass =
+  const overallText =
     overall.total === 0
-      ? "border-slate-200 bg-slate-50 text-slate-600"
+      ? "var(--text-primary)"
       : overall.isSafe
-        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-        : "border-rose-200 bg-rose-50 text-rose-700";
+        ? "var(--safe-text)"
+        : "var(--danger-text)";
+
+  const badgeBg =
+    overall.total === 0
+      ? "var(--bg-surface)"
+      : overall.isSafe
+        ? "var(--safe-badge-bg)"
+        : "var(--danger-badge-bg)";
+
+  const badgeText =
+    overall.total === 0
+      ? "var(--text-primary)"
+      : overall.isSafe
+        ? "var(--safe-badge-text)"
+        : "var(--danger-badge-text)";
 
   const statusLabel =
-    overall.total === 0 ? "No data" : overall.isSafe ? "Safe" : "Below 75%";
+    overall.total === 0 ? "NO DATA" : overall.isSafe ? "SAFE" : "BELOW 75%";
 
   return (
-    <section
-      aria-label="Overall attendance summary"
-      className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
-    >
+    <section aria-label="Overall attendance summary" className="theme-card p-4 sm:p-5">
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+        <div
+          className="theme-box p-3"
+          style={{ backgroundColor: overallBg, color: overallText }}
+        >
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[11px] font-medium text-slate-500">
+            <span className="theme-mono text-[11px] font-bold uppercase tracking-wider">
               Overall
             </span>
             <span
-              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusPillClass}`}
+              className="theme-pill theme-mono inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+              style={{ backgroundColor: badgeBg, color: badgeText }}
             >
               {statusLabel}
             </span>
           </div>
-          <p
-            className={`mt-1.5 text-2xl font-bold tracking-tight tabular-nums ${overallColorClass}`}
-          >
+          <p className="theme-mono mt-2 text-2xl font-black tracking-tight tabular-nums sm:text-3xl">
             {overall.total === 0 ? "—" : `${overall.percentage.toFixed(1)}%`}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-          <span className="block text-[11px] font-medium text-slate-500">
+        <div className="theme-box p-3">
+          <span className="theme-mono block text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Total Lectures
           </span>
-          <p className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+          <p className="theme-mono mt-2 text-2xl font-black tracking-tight text-[var(--text-primary)] tabular-nums sm:text-3xl">
             {overall.total}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-          <span className="block text-[11px] font-medium text-slate-500">
+        <div
+          className="theme-box p-3"
+          style={{
+            backgroundColor: "var(--safe-soft-bg)",
+            color: "var(--safe-text)",
+          }}
+        >
+          <span className="theme-mono block text-[11px] font-bold uppercase tracking-wider">
             Present
           </span>
-          <p className="mt-1.5 text-2xl font-bold tracking-tight text-emerald-600 tabular-nums">
+          <p className="theme-mono mt-2 text-2xl font-black tracking-tight tabular-nums sm:text-3xl">
             {overall.present}
           </p>
         </div>
 
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-          <span className="block text-[11px] font-medium text-slate-500">
+        <div
+          className="theme-box p-3"
+          style={{
+            backgroundColor: "var(--danger-soft-bg)",
+            color: "var(--danger-text)",
+          }}
+        >
+          <span className="theme-mono block text-[11px] font-bold uppercase tracking-wider">
             Absent
           </span>
-          <p className="mt-1.5 text-2xl font-bold tracking-tight text-rose-600 tabular-nums">
+          <p className="theme-mono mt-2 text-2xl font-black tracking-tight tabular-nums sm:text-3xl">
             {absentCount}
           </p>
         </div>

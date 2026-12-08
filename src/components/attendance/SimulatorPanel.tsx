@@ -74,19 +74,27 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
   }
 
   const hasChanges = currentPlan.attend > 0 || currentPlan.skip > 0;
-  const projectedPctColor =
-    projected.total === 0
-      ? "text-slate-700"
-      : projected.isSafe
-        ? "text-emerald-600"
-        : "text-rose-600";
 
-  const goalBadgeClass =
+  const projectionBannerBg =
     projected.total === 0
-      ? "border-slate-200 bg-slate-50 text-slate-600"
+      ? "var(--bg-muted)"
       : projected.isSafe
-        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-        : "border-rose-200 bg-rose-50 text-rose-700";
+        ? "var(--safe-soft-bg)"
+        : "var(--danger-soft-bg)";
+
+  const goalBadgeBg =
+    projected.total === 0
+      ? "var(--bg-surface)"
+      : projected.isSafe
+        ? "var(--safe-badge-bg)"
+        : "var(--danger-badge-bg)";
+
+  const goalBadgeText =
+    projected.total === 0
+      ? "var(--text-primary)"
+      : projected.isSafe
+        ? "var(--safe-badge-text)"
+        : "var(--danger-badge-text)";
 
   const guidanceText =
     projected.total === 0
@@ -102,18 +110,27 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
   return (
     <section
       aria-label="Attendance simulator"
-      className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
+      className="theme-card p-4 sm:p-5"
     >
-      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+      <div
+        className="flex items-start justify-between gap-3 pb-3.5"
+        style={{ borderBottom: "var(--border-width) solid var(--border-color)" }}
+      >
         <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
-            <Sliders className="h-3.5 w-3.5 text-slate-700" />
+          <div
+            className="theme-box mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center"
+            style={{
+              backgroundColor: "var(--accent-bg)",
+              color: "var(--accent-text)",
+            }}
+          >
+            <Sliders className="h-4 w-4" />
           </div>
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-900">
+            <h2 className="theme-heading text-sm font-black tracking-tight text-[var(--text-primary)]">
               Attendance Simulator
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="theme-mono text-[11px] text-[var(--text-muted)]">
               Simulate upcoming classes to stay above the 75% goal.
             </p>
           </div>
@@ -123,7 +140,7 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
           type="button"
           onClick={handleReset}
           disabled={!hasChanges}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-45"
+          className="theme-btn theme-mono inline-flex shrink-0 cursor-pointer items-center gap-1.5 bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-bold uppercase text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>Reset</span>
@@ -139,9 +156,9 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
           id="simulator-scope"
           value={effectiveScope}
           onChange={(e) => setSelectedScope(e.target.value)}
-          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 sm:flex-1"
+          className="theme-input theme-mono w-full px-3 py-2 text-xs font-bold sm:flex-1"
         >
-          <option value="overall">Overall (All Subjects)</option>
+          <option value="overall">OVERALL (ALL SUBJECTS)</option>
           {subjects.map((subject) => (
             <option key={subject.id} value={subject.id}>
               {subject.code} — {subject.name}
@@ -153,7 +170,11 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
           <button
             type="button"
             onClick={() => updatePlan(currentPlan.attend + 1, currentPlan.skip)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100"
+            style={{
+              backgroundColor: "var(--safe-bg)",
+              color: "var(--safe-text)",
+            }}
+            className="theme-btn theme-mono inline-flex cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold uppercase"
           >
             <span>+ 🅿️ Attend Next</span>
           </button>
@@ -161,7 +182,11 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
           <button
             type="button"
             onClick={() => updatePlan(currentPlan.attend, currentPlan.skip + 1)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100"
+            style={{
+              backgroundColor: "var(--danger-bg)",
+              color: "var(--danger-text)",
+            }}
+            className="theme-btn theme-mono inline-flex cursor-pointer items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold uppercase"
           >
             <span>+ 🆎 Skip Next</span>
           </button>
@@ -170,9 +195,9 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
 
       {/* Sliders / Counters */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+        <div className="theme-box p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-slate-700">
+            <span className="theme-mono text-xs font-bold uppercase text-[var(--text-primary)]">
               🅿️ Planned Attend
             </span>
             <div className="flex items-center gap-1.5">
@@ -183,11 +208,17 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
                   updatePlan(currentPlan.attend - 1, currentPlan.skip)
                 }
                 disabled={currentPlan.attend <= 0}
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="theme-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Minus className="h-3 w-3" />
               </button>
-              <span className="min-w-[24px] text-center text-xs font-semibold text-emerald-700 tabular-nums">
+              <span
+                className="theme-pill theme-mono min-w-[28px] px-1.5 py-0.5 text-center text-xs font-black tabular-nums"
+                style={{
+                  backgroundColor: "var(--safe-bg)",
+                  color: "var(--safe-text)",
+                }}
+              >
                 {currentPlan.attend}
               </span>
               <button
@@ -196,7 +227,7 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
                 onClick={() =>
                   updatePlan(currentPlan.attend + 1, currentPlan.skip)
                 }
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                className="theme-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)]"
               >
                 <Plus className="h-3 w-3" />
               </button>
@@ -212,13 +243,13 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
               updatePlan(Number(e.target.value), currentPlan.skip)
             }
             aria-label="Planned attended lectures slider"
-            className="mt-2.5 h-1.5 w-full cursor-pointer accent-emerald-600"
+            className="mt-3 h-2 w-full cursor-pointer accent-[var(--text-primary)]"
           />
         </div>
 
-        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+        <div className="theme-box p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-slate-700">
+            <span className="theme-mono text-xs font-bold uppercase text-[var(--text-primary)]">
               🆎 Planned Skip
             </span>
             <div className="flex items-center gap-1.5">
@@ -229,11 +260,17 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
                   updatePlan(currentPlan.attend, currentPlan.skip - 1)
                 }
                 disabled={currentPlan.skip <= 0}
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="theme-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Minus className="h-3 w-3" />
               </button>
-              <span className="min-w-[24px] text-center text-xs font-semibold text-rose-700 tabular-nums">
+              <span
+                className="theme-pill theme-mono min-w-[28px] px-1.5 py-0.5 text-center text-xs font-black tabular-nums"
+                style={{
+                  backgroundColor: "var(--danger-bg)",
+                  color: "var(--danger-text)",
+                }}
+              >
                 {currentPlan.skip}
               </span>
               <button
@@ -242,7 +279,7 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
                 onClick={() =>
                   updatePlan(currentPlan.attend, currentPlan.skip + 1)
                 }
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                className="theme-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)]"
               >
                 <Plus className="h-3 w-3" />
               </button>
@@ -258,41 +295,58 @@ export function SimulatorPanel({ subjects, records }: SimulatorPanelProps) {
               updatePlan(currentPlan.attend, Number(e.target.value))
             }
             aria-label="Planned skipped lectures slider"
-            className="mt-2.5 h-1.5 w-full cursor-pointer accent-rose-600"
+            className="mt-3 h-2 w-full cursor-pointer accent-[var(--text-primary)]"
           />
         </div>
       </div>
 
       {/* Projection Result Banner */}
-      <div className="mt-4 flex flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className="theme-box mt-4 flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between"
+        style={{ backgroundColor: projectionBannerBg }}
+      >
         <div>
-          <div className="flex flex-wrap items-center gap-2 tabular-nums">
-            <span className="text-sm font-semibold text-slate-500">
+          <div className="theme-mono flex flex-wrap items-center gap-2 tabular-nums">
+            <span className="text-sm font-bold text-[var(--text-muted)]">
               {actual.total === 0 ? "—" : `${actual.percentage.toFixed(1)}%`}
             </span>
-            <ArrowRight className="h-4 w-4 text-slate-400" />
-            <span className={`text-xl font-bold ${projectedPctColor}`}>
+            <ArrowRight className="h-4 w-4 text-[var(--text-primary)]" />
+            <span
+              className="text-2xl font-black"
+              style={{
+                color:
+                  projected.total === 0
+                    ? "var(--text-primary)"
+                    : projected.isSafe
+                      ? "var(--safe-text)"
+                      : "var(--danger-text)",
+              }}
+            >
               {projected.total === 0
                 ? "—"
                 : `${projected.percentage.toFixed(1)}%`}
             </span>
-            <span className="text-xs text-slate-500">
-              ({projected.present}/{projected.total})
+            <span className="theme-pill bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-bold text-[var(--text-primary)]">
+              {projected.present}/{projected.total}
             </span>
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-700">
+          <p className="theme-mono mt-1.5 text-xs font-bold text-[var(--text-primary)]">
             {guidanceText}
           </p>
         </div>
 
         <span
-          className={`inline-flex shrink-0 items-center self-start rounded-full border px-2.5 py-1 text-xs font-medium sm:self-auto ${goalBadgeClass}`}
+          className="theme-pill theme-mono inline-flex shrink-0 items-center self-start px-2.5 py-1 text-xs font-bold uppercase tracking-wider sm:self-auto"
+          style={{
+            backgroundColor: goalBadgeBg,
+            color: goalBadgeText,
+          }}
         >
           {projected.total === 0
-            ? "No classes"
+            ? "NO CLASSES"
             : projected.isSafe
-              ? "Stays >= 75%"
-              : "Drops below 75%"}
+              ? "STAYS >= 75%"
+              : "DROPS BELOW 75%"}
         </span>
       </div>
     </section>

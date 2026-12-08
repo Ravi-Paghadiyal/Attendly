@@ -3,14 +3,15 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
-  AlertCircle,
+  AlertTriangle,
   ArrowRight,
-  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
   Sparkles,
+  Terminal,
 } from "lucide-react";
+import { ThemeSelector } from "@/components/ThemeSelector";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -74,33 +75,40 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-10">
-      <div className="w-full max-w-[400px]">
-        <div className="mb-6 flex items-center justify-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-xs">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+    <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-[420px]">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="theme-card flex items-center gap-2 bg-[var(--accent-bg)] px-3.5 py-2 text-[var(--accent-text)]">
+            <Terminal className="h-4 w-4 stroke-[2.25]" />
+            <span className="theme-mono text-xs font-black uppercase tracking-wider">
+              Attendly
+            </span>
           </div>
-          <span className="text-base font-semibold tracking-tight text-slate-900">
-            Attendly
-          </span>
+
+          <ThemeSelector />
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
-          <div className="mb-6">
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-              Sign in to Attendance
+        <div className="theme-card-lg p-5 sm:p-7">
+          <div
+            className="mb-6 pb-4"
+            style={{
+              borderBottom: "var(--border-width) solid var(--border-color)",
+            }}
+          >
+            <h1 className="theme-heading text-xl font-black tracking-tight text-[var(--text-primary)]">
+              Sign In
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Use your college portal credentials or preview with sample data.
+            <p className="theme-mono mt-1 text-xs text-[var(--text-muted)]">
+              Connect your college portal or launch instant demo data.
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+              className="theme-box mb-5 flex items-start gap-2.5 bg-[var(--danger-bg)] px-3.5 py-2.5 text-xs font-bold text-[var(--danger-text)]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -109,7 +117,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-xs font-medium text-slate-700"
+                className="theme-mono mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
               >
                 College Email
               </label>
@@ -123,14 +131,14 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@college.edu"
                 disabled={isSubmitting || isStartingDemo}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 disabled:bg-slate-50 disabled:text-slate-500"
+                className="theme-input theme-mono w-full px-3 py-2.5 text-sm placeholder:text-[var(--text-faint)] disabled:opacity-60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-xs font-medium text-slate-700"
+                className="theme-mono mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
               >
                 Password
               </label>
@@ -145,18 +153,18 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   disabled={isSubmitting || isStartingDemo}
-                  className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/5 disabled:bg-slate-50 disabled:text-slate-500"
+                  className="theme-input theme-mono w-full py-2.5 pl-3 pr-11 text-sm placeholder:text-[var(--text-faint)] disabled:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1.5 text-slate-400 hover:text-slate-600 focus:outline-none"
+                  className="theme-pill absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer bg-[var(--bg-muted)] p-1.5 text-[var(--text-primary)] hover:bg-[var(--accent-bg)] focus:outline-none"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOff className="h-3.5 w-3.5" />
                   ) : (
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-3.5 w-3.5" />
                   )}
                 </button>
               </div>
@@ -165,12 +173,12 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting || isStartingDemo}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="theme-btn-primary theme-mono flex w-full cursor-pointer items-center justify-center gap-2 px-4 py-3 text-xs font-bold uppercase tracking-wider disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Signing in...
+                  Signing In...
                 </>
               ) : (
                 <>
@@ -182,35 +190,35 @@ export default function LoginPage() {
           </form>
 
           <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-              or
+            <div className="h-px flex-1 bg-[var(--border-color)]" />
+            <span className="theme-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              OR
             </span>
-            <div className="h-px flex-1 bg-slate-200" />
+            <div className="h-px flex-1 bg-[var(--border-color)]" />
           </div>
 
           <button
             type="button"
             onClick={handleDemoMode}
             disabled={isSubmitting || isStartingDemo}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 disabled:cursor-not-allowed disabled:opacity-60"
+            className="theme-btn theme-mono flex w-full cursor-pointer items-center justify-center gap-2 bg-[var(--safe-bg)] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--safe-text)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isStartingDemo ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin text-slate-500" />
+                <Loader2 className="h-4 w-4 animate-spin" />
                 Loading Demo...
               </>
             ) : (
               <>
-                <Sparkles className="h-4 w-4 text-emerald-600" />
+                <Sparkles className="h-4 w-4" />
                 Try Demo Mode
               </>
             )}
           </button>
         </div>
 
-        <p className="mt-5 text-center text-xs text-slate-400">
-          Credentials are proxied directly to your college portal and never stored.
+        <p className="theme-mono mt-4 text-center text-[11px] text-[var(--text-muted)]">
+          Credentials proxied directly // never stored
         </p>
       </div>
     </main>
